@@ -1,4 +1,4 @@
 defmodule AoC.Day.Template.Part.Two do
-  def solve(input) do
+  def solve(_input) do
   end
 end

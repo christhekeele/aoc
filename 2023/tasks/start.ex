@@ -3,6 +3,6 @@ defmodule Mix.Tasks.Start do
 
   @impl Mix.Task
   def run(number) do
-    day = String.to_integer(number)
+    String.to_integer(number)
   end
 end
