@@ -1,0 +1,136 @@
+# Day Zero: Template
+
+```elixir
+Mix.install([
+  {:kino, "~> 0.19.0"}
+])
+```
+
+## Problem
+
+Paste link from site: https://adventofcode.com/2026/day/0
+
+<!-- livebook:{"reevaluate_automatically":true} -->
+
+```elixir
+defmodule Problem do
+  defmacro __using__(_opts \\ []) do
+    quote do
+      import Kernel, except: [inspect: 1, inspect: 2]
+      import unquote(__MODULE__)
+    end
+  end
+
+  def inspect(term, opts \\ []) do
+    Kernel.inspect(term, Keyword.merge([
+      pretty: true,
+      limit: :infinity,
+      printable_limit: :infinity,
+      structs: false,
+      charlists: :as_lists,
+      custom_options: [sort_maps: true]
+    ], opts))
+  end
+
+  def parse(string) when is_binary(string) do
+    string |> String.trim()
+  end
+end
+```
+
+## Part One
+
+> **_\<\<Extracted from website>>_**
+
+## Sample Input
+
+<!-- livebook:{"reevaluate_automatically":true} -->
+
+```elixir
+sample_input = "extracted from problem 1 text"
+```
+
+## Solution One
+
+<!-- livebook:{"reevaluate_automatically":true} -->
+
+```elixir
+defmodule Problem.One do
+  use Problem
+
+  def solve(parsed) do
+    parsed
+  end
+end
+```
+
+## Actual Input
+
+<!-- livebook:{"reevaluate_automatically":true} -->
+
+```elixir
+actual_input = "bespoke per user input file from website"
+```
+
+## Part Two
+
+> **_\<\<Extracted from website after solving part 1>>_**
+
+## Solution Two
+
+<!-- livebook:{"reevaluate_automatically":true} -->
+
+```elixir
+defmodule Problem.Two do
+  use Problem
+
+  def solve(parsed) do
+    parsed
+  end
+end
+```
+
+## Answers
+
+<!-- livebook:{"reevaluate_automatically":true} -->
+
+```elixir
+ form =
+  Kino.Control.form(
+    [
+      problem: Kino.Input.select("Problem", [
+        one: "Problem One",
+        two: "Problem Two"
+      ]),
+      input: Kino.Input.select("Input", [
+        sample_input: "Sample Input",
+        actual_input: "Actual Input"
+      ])
+    ],
+    submit: "Solve"
+  ) |> Kino.render
+
+frame = Kino.Frame.new() |> Kino.render()
+
+Kino.listen(form, fn event ->
+  use Problem
+
+  {problem, input} = case {event.data.problem, event.data.input} do
+    {:one, :sample_input} -> {Problem.One, sample_input}
+    {:one, :actual_input} -> {Problem.One, actual_input}
+    {:two, :sample_input} -> {Problem.Two, sample_input}
+    {:two, :actual_input} -> {Problem.Two, actual_input}
+  end
+
+  result = input
+    |> Problem.parse()
+    |> problem.solve()
+    |> inspect()
+    |> Kino.Text.new(terminal: false)
+
+  Kino.Frame.clear(frame)
+  Kino.Frame.append(frame, result)
+end)
+```
+
+<!-- livebook:{"offset":2501,"stamp":{"token":"XCP.ssXGmGMpgaQAU54mA7BuHVMgpbx_VQy8SWA-PoCMbWCuIQbqlibz9on3kzACdw","token_signature":"KvU6EhCqfc8mmkDNs7WGVdYK3h2pwdCOzMwybxbYH8X2UUcBDtzRcvD9fnS8r1ATYPEgijEymgAg2a7uUxYbrD0sWAcAUJdIy2Ka4j0B3IvuYMLhLpXgd6wtBeaLDXUypHg9zWgkA6zb-8xz_Pe2w-j34o_AbcZl_mizp-RDrBSWXoS2-vo-89CmK_yqwo_zsepJtwion-3C8xn08fgPgnujQ0p87nIN94WRq0Fd1V0YE9K1y3M3tKJ9HHjRnApnSZFlnsNPlAM-TgSEFw8dFx7wrNWvfHMwBxgq0K9Iv6MX9H5AYFXb6UQ4ySpVmGho6BH9CtF2bBRgMUeP1xjjhw","version":1}} -->
